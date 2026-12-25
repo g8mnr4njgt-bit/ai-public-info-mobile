@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="个人公开信息与授权数据检索工具">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>AI 多源信息检索</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">AI</div><div><strong>多源信息检索</strong><small>公开资料 · 授权数据 · 本地分析</small></div></div>
+  <span class="status">本地运行</span>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">PERSONAL RESEARCH WORKSPACE</p>
+    <h1>信息检索中心</h1>
+    <p class="muted">检索公开网页，整理你有权处理的数据，并生成可追溯的分析报告。</p>
+  </section>
+
+  <section class="panel">
+    <h2>快速检索</h2>
+    <label for="keyword">姓名、手机号、邮箱或关键词</label>
+    <div class="searchline">
+      <input id="keyword" type="search" placeholder="输入检索关键词" autocomplete="off">
+      <button id="searchBtn">检索</button>
+    </div>
+    <div class="chips">
+      <button class="chip" data-engine="bing">必应公开网页</button>
+      <button class="chip" data-engine="google">Google 公开网页</button>
+      <button class="chip" data-engine="duck">DuckDuckGo</button>
+    </div>
+    <p class="hint">公开网页检索会在新页面打开搜索引擎。本工具不会绕过登录、验证码或访问非公开数据库。</p>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><h2>本地授权数据</h2><span class="tag">仅在本设备处理</span></div>
+    <p class="muted small">导入你本人或已获授权的数据文件（CSV / JSON）。数据不会自动上传到服务器。</p>
+    <div class="actions">
+      <label class="filebtn" for="fileInput">导入 CSV / JSON</label>
+      <input id="fileInput" type="file" accept=".csv,.json,application/json,text/csv">
+      <button class="secondary" id="sampleBtn">载入示例数据</button>
+    </div>
+    <div class="stats">
+      <div><strong id="recordCount">0</strong><span>记录数</span></div>
+      <div><strong id="fieldCount">0</strong><span>字段数</span></div>
+      <div><strong id="matchCount">0</strong><span>匹配数</span></div>
+    </div>
+    <div id="dataResults" class="results empty">尚未导入数据。你可以先载入示例数据体验。</div>
+  </section>
+
+  <section class="panel">
+    <h2>关联分析</h2>
+    <p class="muted small">按导入数据中的共同字段查找可能关联的记录。匹配仅代表字段相同，不代表身份已被证实。</p>
+    <div id="analysis" class="analysis empty">导入数据后可查看关联摘要。</div>
+  </section>
+
+  <section class="panel">
+    <div class="sectionhead"><h2>报告中心</h2><span class="tag">可导出</span></div>
+    <p class="muted small">报告会包含检索关键词、导入记录摘要、数据来源字段和免责声明。</p>
+    <div class="actions">
+      <button id="exportJson" class="secondary">导出 JSON</button>
+      <button id="exportTxt">导出报告 TXT</button>
+      <button id="clearBtn" class="danger">清空本地数据</button>
+    </div>
+  </section>
+
+  <section class="notice">
+    <strong>使用边界与隐私提醒</strong>
+    <p>请勿导入、传播或查询未经授权取得的酒店入住记录、医疗记录、身份证件、账户交易、精确位置等敏感个人信息。医疗和酒店等敏感数据只能在适用法律允许且具备有效授权或其他合法依据时处理。请勿把真实敏感数据上传到公共仓库。</p>
+  </section>
+</main>
+<footer>AI 多源信息检索 · 静态网页版本 1.0</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "AI 多源信息检索",
+  "short_name": "信息检索",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#101827",
+  "icons": []
+}
